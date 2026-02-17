@@ -1,0 +1,574 @@
+/* =======================
+   GLOBAL STYLES
+======================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d1b2a;
+  color: white;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.container-logo {
+  width: 60px;
+  height: auto;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.container h2 {
+  margin: 0;
+  font-size: 26px;
+  text-transform: uppercase;
+  color: #c9d1d9;
+}
+
+h2, h3 {
+  text-align: center;
+  color: #c9d1d9;
+  margin-bottom: 10px;
+}
+
+/* =======================
+   UPLOAD AREA
+======================= */
+.upload-area {
+  border: 3px dashed #778da9;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin: 30px auto;
+  max-width: 520px;
+  background: #1b263b;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+  border-color: #52b788;
+  background: #415a77;
+  box-shadow: 0 0 15px rgba(82, 183, 136, 0.3);
+}
+
+/* =======================
+   BUTTONS
+======================= */
+button {
+  background: #52b788;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 8px;
+  transition: background 0.25s;
+}
+
+button:hover {
+  background: #74c69d;
+}
+
+.big-btn {
+  font-size: 1.3rem;
+  padding: 16px 40px;
+  background: #e63946;
+}
+
+.big-btn:hover {
+  background: #f48c96;
+}
+
+/* =======================
+   EMPLOYEE GRID
+======================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 40px 0;
+}
+
+.card {
+  background: #1b263b;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+}
+
+.card .initial {
+  width: 64px;
+  height: 64px;
+  background: #52b788;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 50%;
+  line-height: 64px;
+  margin: 0 auto 12px;
+}
+
+/* =======================
+   MODAL (FULL SCREEN)
+======================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: #0d1b2a;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px 120px;
+  position: relative;
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  cursor: pointer;
+  color: #778da9;
+  line-height: 1;
+  z-index: 1200;
+}
+
+.close:hover {
+  color: white;
+}
+
+/* =======================
+   LETTER PREVIEW (A4 FORMAT)
+======================= */
+.letter {
+  background: #ffffff;
+  color: #000;
+  width: 794px;
+  height: 1123px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ✅ CENTERED HEADER */
+.letter-header {
+  width: 100%;
+  text-align: center;
+  padding-top: 60px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ✅ DATE ON RIGHT SIDE - Below JHAISHNA heading */
+.letter-date {
+  position: absolute;
+  top: 200px;
+  right: 80px;
+  text-align: right;
+  font-size: 13px;
+  color: #000;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.letter-date div {
+  margin: 1px 0;
+}
+
+/* ✅ REDUCED LOGO SIZE */
+.letter-logo {
+  width: 50px;
+  height: auto;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.letter-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* =======================
+   LETTER SUBJECT
+======================= */
+/* FORCE SUBJECT TO ALIGN WITH BODY LEFT EDGE */
+/* =======================
+   LETTER SUBJECT (REDUCED SIZE)
+======================= */
+.letter-subject {
+  align-self: flex-start;
+  width: 10%;
+  max-width: 600px;
+
+  margin: 6px 0 22px;
+  font-size: 15px;          /* 👈 reduced from 18px */
+  font-weight: 600;         /* slightly lighter than bold */
+  text-transform: uppercase;
+  letter-spacing: 0.4px;    /* reduced spacing */
+  color: #000;
+  text-align: left;
+}
+
+
+
+
+/* ✅ CENTERED BODY CONTENT */
+.letter-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 80px;
+  text-align: left;
+}
+
+.letter-body > * {
+  width: 100%;
+  max-width: 600px;
+}
+
+#letterBody p {
+  margin: 16px 0;
+  font-size: 16px;
+}
+
+/* ✅ CENTERED FOOTER */
+.letter-footer {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #222;
+  padding: 30px 50px;
+  flex-shrink: 0;
+}
+
+.footer-line {
+  margin: 4px 0;
+}
+
+.footer-black {
+  color: #000;
+  font-weight: bold;
+}
+
+.footer-red {
+  color: #c8102e;
+  font-weight: 600;
+}
+
+.footer-blue {
+  color: #0066cc;
+}
+
+/* ✅ LEFT-ALIGNED SIGNATURE */
+.signature-block {
+  margin-top: 40px;
+  text-align: left;
+  width: 100%;
+}
+
+.signature-img {
+  width: 120px;
+  height: auto;
+  display: block;
+  margin-bottom: 0px;
+  opacity: 0.9;
+}
+
+.signature-name {
+  font-family: "Times New Roman", serif;
+  font-weight: bold;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+/* =======================
+   BOTTOM ACTION BAR
+======================= */
+.actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #0d1b2a;
+  border-top: 1px solid #415a77;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1100;
+}
+
+/* =======================
+   GLOBAL ACTIONS (top buttons)
+======================= */
+#globalActions {
+  display: none;
+  margin: 30px 0 40px;
+  text-align: right;
+}
+
+/* =======================
+   OFF-SCREEN CAPTURE FOR BATCH PDF
+======================= */
+.capture-only {
+  position: fixed !important;
+  top: -8000px !important;
+  left: 0 !important;
+  width: 794px !important;
+  height: auto !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+}
+
+/* =======================
+   CUSTOM ALERT MESSAGES - IMPROVED STYLING
+======================= */
+.custom-alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #fff;
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10000;
+  min-width: 350px;
+  max-width: 520px;
+  opacity: 0;
+  transform: translateX(450px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.custom-alert.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.custom-alert.success {
+  border-left: 6px solid #52b788;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+.custom-alert.error {
+  border-left: 6px solid #e63946;
+  background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+}
+
+.custom-alert.warning {
+  border-left: 6px solid #f77f00;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.alert-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.alert-icon {
+  font-size: 28px;
+  font-weight: bold;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.custom-alert.success .alert-icon {
+  color: #52b788;
+}
+
+.custom-alert.error .alert-icon {
+  color: #e63946;
+}
+
+.custom-alert.warning .alert-icon {
+  color: #f77f00;
+}
+
+.alert-message {
+  color: #1a1a1a;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 500;
+  white-space: pre-line;
+  word-wrap: break-word;
+  flex: 1;
+}
+
+/* For section headings in alerts */
+.alert-message strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: #000;
+}
+
+/* For lists of failed employees */
+.alert-message .failed-list {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  font-weight: normal;
+  line-height: 1.5;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.alert-message .failed-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.alert-message .failed-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+/* =======================
+   LOADING OVERLAY
+======================= */
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #52b788;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-content p {
+  font-size: 16px;
+  margin: 0;
+  color: #c9d1d9;
+}
+
+/* =======================
+   RESPONSIVE ADJUSTMENTS
+======================= */
+@media (max-width: 900px) {
+  .letter {
+    width: 100%;
+    max-width: 794px;
+  }
+  
+  .letter-body {
+    padding: 40px 50px;
+  }
+  
+  .letter-date {
+    right: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .upload-area {
+    padding: 30px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .actions {
+    padding: 12px;
+  }
+
+  button, .big-btn {
+    width: 100%;
+    max-width: 360px;
+    margin: 8px auto;
+    display: block;
+  }
+  
+  .letter-body {
+    padding: 30px 40px;
+  }
+  
+  .modal-content {
+    padding: 80px 15px 100px;
+  }
+  
+  .letter-date {
+    right: 40px;
+    font-size: 11px;
+  }
+  
+  .custom-alert {
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+    max-width: none;
+  }
+}
